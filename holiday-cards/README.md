@@ -42,7 +42,7 @@ It also includes things those sources recommend:
 At the bottom of [`index.html`](index.html), fill in:
 ```js
 const SCRIPT_URL = "https://script.google.com/macros/s/…/exec";
-const FROM = "The Smith Family";   // how you sign off
+const FROM = "Nathan, Kobe, Khloe & Miss Piggy";   // how you sign off
 ```
 
 ### 3. Put it online

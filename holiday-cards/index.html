@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Christmas Card List</title>
-<meta name="description" content="We'd love to send you a Christmas card! Add your mailing address in under a minute.">
+<meta name="description" content="Nathan, Kobe, Khloe &amp; Miss Piggy would love to send you a Christmas card! Add your mailing address in under a minute.">
 <!-- Link preview for Facebook / iMessage -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="🎄 Can we send you a Christmas card?">
-<meta property="og:description" content="Add your mailing address in under a minute. It only goes on our card list.">
+<meta property="og:description" content="Love, Nathan, Kobe, Khloe &amp; Miss Piggy 🐷 Add your mailing address in under a minute. It only goes on our card list.">
 <!-- Facebook needs a full URL here. Update it if you host the page somewhere other than GitHub Pages. -->
 <meta property="og:url" content="https://ntetzlaff2-sketch.github.io/iPhone-Duo/holiday-cards/">
 <meta property="og:image" content="https://ntetzlaff2-sketch.github.io/iPhone-Duo/holiday-cards/share.png">
@@ -132,6 +132,7 @@
   .extra { font-size: 14px; color: var(--muted); text-align: center; margin-top: 12px; }
   .fix { display: block; margin: 10px auto 0; }
 
+  .signature { font-family: "Fraunces", Georgia, serif; font-size: 20px; color: var(--berry); text-align: center; margin: -8px 0 22px; line-height: 1.35; }
   .fine { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.5; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -157,7 +158,8 @@
     <section class="step active" data-step="welcome">
       <div class="emoji">🎄</div>
       <h1>Can we send you a Christmas card?</h1>
-      <p class="lead"><span class="js-from">We</span>'re putting together this year's card list and want to make sure we have your current address. It takes about a minute.</p>
+      <p class="lead">We're putting together this year's card list and want to make sure we have your current address. It takes about a minute.</p>
+      <p class="signature">Love,<br><span class="js-from">Nathan, Kobe, Khloe &amp; Miss Piggy</span> 🐷</p>
       <div class="actions"><button type="button" class="btn primary" data-next>Let's do it ✨</button></div>
       <p class="fine">Your address only goes on our card list.<br>We never share it with anyone.</p>
     </section>
@@ -241,7 +243,8 @@
     <section class="step" data-step="thanks">
       <div class="emoji">🎅</div>
       <h1>You're on the list!</h1>
-      <p class="lead">Thanks, <span id="thanks-name">friend</span>! Watch your mailbox this December.<br><br>Merry Christmas from <span class="js-from-lower">us</span>! ❤️</p>
+      <p class="lead">Thanks, <span id="thanks-name">friend</span>! Watch your mailbox this December.<br><br>Merry Christmas from</p>
+      <p class="signature"><span class="js-from">Nathan, Kobe, Khloe &amp; Miss Piggy</span> 🐷❤️</p>
       <div class="actions"><button type="button" class="btn ghost" style="flex:1" id="another">Add another household</button></div>
     </section>
   </form>
@@ -254,10 +257,10 @@
    SCRIPT_URL: paste your Google Apps Script "Web app" URL here
                (see README.md). Leave it empty to try the page
                out: nothing gets saved.
-   FROM:       how you sign off, e.g. "The Smith Family".
+   FROM:       how you sign off on the card.
    ============================================================ */
 const SCRIPT_URL = "";
-const FROM = "";
+const FROM = "Nathan, Kobe, Khloe & Miss Piggy";
 /* ============================================================ */
 
 const form = document.getElementById("form");
@@ -266,8 +269,8 @@ const progress = document.getElementById("progress");
 let current = 0;
 
 if (FROM) {
-  document.querySelectorAll(".js-from").forEach(el => el.textContent = FROM);
-  document.querySelectorAll(".js-from-lower").forEach(el => el.textContent = FROM);
+  // keep the last name together (no "Miss / Piggy" line break)
+  document.querySelectorAll(".js-from").forEach(el => el.textContent = FROM.replace(/ (?=\S+$)/, "\u00a0"));
 }
 
 // Progress dots for the question steps (not welcome / thanks)
