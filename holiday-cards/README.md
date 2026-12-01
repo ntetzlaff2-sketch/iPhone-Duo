@@ -48,7 +48,7 @@ const FROM = "The Smith Family";   // how you sign off
 ### 3. Put it online
 This repository is public, so GitHub Pages is free:
 1. On GitHub, open the repository's **Settings → Pages**.
-2. Under **Source**, pick **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
+2. Under **Source**, pick **Deploy from a branch**, choose the branch that has this `holiday-cards` folder (`claude/relaxed-cerf-jo2b4l`, or your default branch once you merge it) and `/ (root)`, then click **Save**.
 3. After a minute the page is live at **https://ntetzlaff2-sketch.github.io/iPhone-Duo/holiday-cards/**
 
 Your addresses never end up in this public repository. They live only in your Google Sheet.
