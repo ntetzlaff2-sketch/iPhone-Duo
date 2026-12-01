@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Card List</title>
+<meta name="description" content="We'd love to send you a Christmas card! Add your mailing address in under a minute.">
+<!-- Link preview for Facebook / iMessage -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎄 Can we send you a Christmas card?">
+<meta property="og:description" content="Add your mailing address in under a minute. It only goes on our card list.">
+<!-- Facebook needs a full URL here. Update it if you host the page somewhere other than GitHub Pages. -->
+<meta property="og:url" content="https://ntetzlaff2-sketch.github.io/iPhone-Duo/holiday-cards/">
+<meta property="og:image" content="https://ntetzlaff2-sketch.github.io/iPhone-Duo/holiday-cards/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14382b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #14382b;
+    --pine-2: #1d4d3b;
+    --berry: #b3261e;
+    --berry-dark: #8f1d17;
+    --gold: #d9a441;
+    --paper: #fffaf1;
+    --ink: #2a2420;
+    --muted: #7a6f66;
+    --line: #e6dccd;
+    --field: #ffffff;
+    --error: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(1200px 700px at 50% -10%, var(--pine-2), var(--pine) 60%, #0c2219);
+    min-height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  .card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 460px;
+    background: var(--paper);
+    border-radius: 22px;
+    padding: 36px 28px 28px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.35), 0 0 0 6px rgba(255,255,255,.06);
+  }
+  /* candy-stripe trim along the top */
+  .card::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+    border-radius: 22px 22px 0 0;
+    background: repeating-linear-gradient(-45deg, var(--berry) 0 12px, #fff 12px 24px);
+  }
+
+  .progress { display: flex; gap: 6px; justify-content: center; margin-bottom: 22px; }
+  .progress span { width: 8px; height: 8px; border-radius: 99px; background: var(--line); transition: all .3s; }
+  .progress span.done { background: var(--pine-2); }
+  .progress span.now { background: var(--berry); width: 22px; }
+
+  .step { display: none; animation: in .35s ease both; }
+  .step.active { display: block; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .emoji { font-size: 52px; text-align: center; line-height: 1; margin-bottom: 10px; }
+  h1, h2 { font-family: "Fraunces", Georgia, serif; color: var(--pine); text-align: center; margin: 0 0 8px; line-height: 1.15; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 25px; }
+  p.lead { text-align: center; color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
+
+  label { display: block; font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
+  label .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    padding: 13px 14px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--field);
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  input:focus, select:focus, textarea:focus { border-color: var(--pine-2); box-shadow: 0 0 0 4px rgba(29,77,59,.15); }
+  input.bad, select.bad { border-color: var(--error); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row.city { grid-template-columns: 1.4fr .8fr 1fr; }
+  .row > div label { margin-top: 14px; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .err { color: var(--error); font-size: 14px; font-weight: 600; margin-top: 12px; min-height: 1px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip {
+    font: inherit; font-size: 14px; cursor: pointer;
+    padding: 7px 12px; border-radius: 99px;
+    border: 1.5px dashed var(--gold); background: #fff6e3; color: var(--ink);
+  }
+  .chip:hover { background: #ffefcc; }
+
+  .actions { display: flex; gap: 10px; margin-top: 26px; }
+  button.btn {
+    font: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
+    border: 0; border-radius: 14px; padding: 15px 18px;
+    transition: transform .08s, background .15s;
+  }
+  button.btn:active { transform: scale(.98); }
+  .primary { flex: 1; background: var(--berry); color: #fff; box-shadow: 0 4px 0 var(--berry-dark); }
+  .primary:hover { background: #c22d24; }
+  .primary:disabled { opacity: .6; cursor: wait; }
+  .ghost { background: transparent; color: var(--muted); padding-inline: 14px; }
+  .ghost:hover { color: var(--ink); }
+
+  /* the envelope on the review screen */
+  .envelope {
+    position: relative; margin: 8px auto 6px; max-width: 360px;
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 46px 22px 34px; box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    font-family: "Fraunces", Georgia, serif; font-size: 17px; line-height: 1.45;
+  }
+  .envelope .stamp {
+    position: absolute; top: 12px; right: 12px; width: 44px; height: 52px;
+    background: var(--berry); color: #fff; font-size: 24px;
+    display: grid; place-items: center; border-radius: 3px;
+    outline: 3px dotted #fff; outline-offset: -6px;
+  }
+  .envelope .to { text-align: left; margin-left: 18%; white-space: pre-line; word-break: break-word; }
+  .extra { font-size: 14px; color: var(--muted); text-align: center; margin-top: 12px; }
+  .fix { display: block; margin: 10px auto 0; }
+
+  .fine { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.5; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  @media (max-width: 400px) {
+    .card { padding: 32px 20px 22px; }
+    h1 { font-size: 26px; }
+    .row.city { grid-template-columns: 1fr 1fr; }
+    .row.city > div:first-child { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="card">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <form id="form" novalidate autocomplete="on">
+    <!-- 1. Welcome -->
+    <section class="step active" data-step="welcome">
+      <div class="emoji">🎄</div>
+      <h1>Can we send you a Christmas card?</h1>
+      <p class="lead"><span class="js-from">We</span>'re putting together this year's card list and want to make sure we have your current address. It takes about a minute.</p>
+      <div class="actions"><button type="button" class="btn primary" data-next>Let's do it ✨</button></div>
+      <p class="fine">Your address only goes on our card list.<br>We never share it with anyone.</p>
+    </section>
+
+    <!-- 2. Name -->
+    <section class="step" data-step="name">
+      <div class="emoji">👋</div>
+      <h2>First, who are you?</h2>
+      <p class="lead">Your name, so we know who this is from.</p>
+      <div class="row">
+        <div><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required></div>
+        <div><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" required></div>
+      </div>
+      <div class="err" role="alert"></div>
+      <div class="actions"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn primary" data-next>Next</button></div>
+    </section>
+
+    <!-- 3. Household / envelope name -->
+    <section class="step" data-step="household">
+      <div class="emoji">🏡</div>
+      <h2>Who lives with you?</h2>
+      <p class="lead">This is how we'll write the name on the envelope.</p>
+      <label for="addressee">Name on the envelope</label>
+      <input id="addressee" name="addressee" required placeholder="The Smith Family">
+      <div class="chips" id="chips"></div>
+      <label for="household">Everyone in your household <span class="opt">(optional)</span></label>
+      <textarea id="household" name="household" rows="3" placeholder="Jane, Mike, Lily (7), and Biscuit the dog 🐶"></textarea>
+      <div class="hint">Kids and pets count too!</div>
+      <div class="err" role="alert"></div>
+      <div class="actions"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn primary" data-next>Next</button></div>
+    </section>
+
+    <!-- 4. Address -->
+    <section class="step" data-step="address">
+      <div class="emoji">📬</div>
+      <h2>Where should it go?</h2>
+      <p class="lead">Your mailing address.</p>
+      <label for="street">Street address</label>
+      <input id="street" name="street" autocomplete="address-line1" required placeholder="123 Candy Cane Ln">
+      <label for="street2">Apt, suite, unit <span class="opt">(optional)</span></label>
+      <input id="street2" name="street2" autocomplete="address-line2">
+      <div class="row city">
+        <div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+        <div><label for="state">State</label><input id="state" name="state" autocomplete="address-level1" required maxlength="40"></div>
+        <div><label for="zip">ZIP code</label><input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" required maxlength="12"></div>
+      </div>
+      <label for="country">Country</label>
+      <input id="country" name="country" autocomplete="country-name" value="United States">
+      <div class="err" role="alert"></div>
+      <div class="actions"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn primary" data-next>Next</button></div>
+    </section>
+
+    <!-- 5. Contact (optional) -->
+    <section class="step" data-step="contact">
+      <div class="emoji">💌</div>
+      <h2>Anything else?</h2>
+      <p class="lead">All optional. We'll only use your email or phone if a card comes back undelivered.</p>
+      <label for="email">Email <span class="opt">(optional)</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+      <label for="phone">Phone <span class="opt">(optional)</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+      <label for="note">A note for us <span class="opt">(optional)</span></label>
+      <textarea id="note" name="note" rows="2" placeholder="Merry Christmas! 🎅"></textarea>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="err" role="alert"></div>
+      <div class="actions"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn primary" data-next>Review</button></div>
+    </section>
+
+    <!-- 6. Review -->
+    <section class="step" data-step="review">
+      <h2>Does this look right?</h2>
+      <p class="lead">Here's how your envelope will look.</p>
+      <div class="envelope"><div class="stamp">❄</div><div class="to" id="preview"></div></div>
+      <div class="extra" id="preview-extra"></div>
+      <button type="button" class="btn ghost fix" data-goto="address">✏️ Fix the address</button>
+      <div class="err" role="alert"></div>
+      <div class="actions"><button type="button" class="btn ghost" data-back>Back</button><button type="submit" class="btn primary" id="send">Send it 🎁</button></div>
+    </section>
+
+    <!-- 7. Thanks -->
+    <section class="step" data-step="thanks">
+      <div class="emoji">🎅</div>
+      <h1>You're on the list!</h1>
+      <p class="lead">Thanks, <span id="thanks-name">friend</span>! Watch your mailbox this December.<br><br>Merry Christmas from <span class="js-from-lower">us</span>! ❤️</p>
+      <div class="actions"><button type="button" class="btn ghost" style="flex:1" id="another">Add another household</button></div>
+    </section>
+  </form>
+</main>
+
+<script>
+/* ============================================================
+   SETTINGS: edit these two lines
+   ------------------------------------------------------------
+   SCRIPT_URL: paste your Google Apps Script "Web app" URL here
+               (see README.md). Leave it empty to try the page
+               out: nothing gets saved.
+   FROM:       how you sign off, e.g. "The Smith Family".
+   ============================================================ */
+const SCRIPT_URL = "";
+const FROM = "";
+/* ============================================================ */
+
+const form = document.getElementById("form");
+const steps = [...form.querySelectorAll(".step")];
+const progress = document.getElementById("progress");
+let current = 0;
+
+if (FROM) {
+  document.querySelectorAll(".js-from").forEach(el => el.textContent = FROM);
+  document.querySelectorAll(".js-from-lower").forEach(el => el.textContent = FROM);
+}
+
+// Progress dots for the question steps (not welcome / thanks)
+const dotCount = steps.length - 2;
+for (let i = 0; i < dotCount; i++) progress.appendChild(document.createElement("span"));
+function drawProgress() {
+  progress.style.visibility = (current === 0 || current === steps.length - 1) ? "hidden" : "visible";
+  [...progress.children].forEach((d, i) => {
+    d.className = i < current - 1 ? "done" : i === current - 1 ? "now" : "";
+  });
+}
+
+const val = name => (form.elements[name].value || "").trim();
+
+function show(i) {
+  steps[current].classList.remove("active");
+  current = i;
+  const s = steps[current];
+  s.classList.add("active");
+  s.querySelector(".err") && (s.querySelector(".err").textContent = "");
+  drawProgress();
+  if (s.dataset.step === "household") buildChips();
+  if (s.dataset.step === "review") buildPreview();
+  const first = s.querySelector("input:not([tabindex='-1']), textarea");
+  if (first && window.matchMedia("(pointer: fine)").matches) first.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function validate(section) {
+  const err = section.querySelector(".err");
+  let firstBad = null;
+  section.querySelectorAll("input[required], select[required]").forEach(el => {
+    const ok = el.value.trim() !== "";
+    el.classList.toggle("bad", !ok);
+    if (!ok && !firstBad) firstBad = el;
+  });
+  const email = section.querySelector("#email");
+  if (email && email.value.trim() && !/^\S+@\S+\.\S+$/.test(email.value.trim())) {
+    email.classList.add("bad"); firstBad = firstBad || email;
+    if (err) err.textContent = "That email doesn't look quite right.";
+    email.focus(); return false;
+  }
+  if (firstBad) {
+    if (err) err.textContent = "Please fill in the highlighted field" + (section.querySelectorAll(".bad").length > 1 ? "s." : ".");
+    firstBad.focus();
+    return false;
+  }
+  if (err) err.textContent = "";
+  return true;
+}
+
+form.addEventListener("input", e => e.target.classList.remove("bad"));
+
+form.addEventListener("click", e => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.hasAttribute("data-next")) { if (validate(steps[current])) show(current + 1); }
+  else if (t.hasAttribute("data-back")) show(current - 1);
+  else if (t.dataset.goto) show(steps.findIndex(s => s.dataset.step === t.dataset.goto));
+});
+
+// Enter moves to the next screen (but still allows new lines in text areas)
+form.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.target.tagName === "TEXTAREA" || e.target.tagName === "BUTTON") return;
+  e.preventDefault();
+  const next = steps[current].querySelector("[data-next], [type=submit]");
+  next && next.click();
+});
+
+function buildChips() {
+  const chips = document.getElementById("chips");
+  chips.replaceChildren();
+  const f = val("first"), l = val("last");
+  const ideas = [`The ${l} Family`, `${f} ${l}`, `The ${l}s`];
+  ideas.forEach(text => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = text;
+    b.addEventListener("click", () => {
+      form.elements.addressee.value = text;
+      form.elements.addressee.classList.remove("bad");
+    });
+    chips.appendChild(b);
+  });
+  if (!val("addressee")) form.elements.addressee.placeholder = ideas[0];
+}
+
+function addressLines() {
+  const line2 = val("street2");
+  const country = val("country");
+  const lines = [
+    val("addressee"),
+    val("street") + (line2 ? ", " + line2 : ""),
+    `${val("city")}, ${val("state")} ${val("zip")}`
+  ];
+  if (country && !/^(us|usa|united states( of america)?)$/i.test(country)) lines.push(country.toUpperCase());
+  return lines;
+}
+
+function buildPreview() {
+  document.getElementById("preview").textContent = addressLines().join("\n");
+  const bits = [];
+  if (val("household")) bits.push("Household: " + val("household"));
+  if (val("email")) bits.push(val("email"));
+  if (val("phone")) bits.push(val("phone"));
+  document.getElementById("preview-extra").textContent = bits.join(" · ");
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const send = document.getElementById("send");
+  const err = steps[current].querySelector(".err");
+  // Bots fill the hidden field. Act like it worked, but save nothing.
+  if (val("website")) return finish();
+
+  const data = {
+    first: val("first"), last: val("last"),
+    addressee: val("addressee"), household: val("household"),
+    street: val("street"), street2: val("street2"),
+    city: val("city"), state: val("state"), zip: val("zip"), country: val("country"),
+    email: val("email"), phone: val("phone"), note: val("note")
+  };
+
+  if (!SCRIPT_URL) {
+    console.info("Preview mode: nothing saved (no SCRIPT_URL set).", data);
+    return finish();
+  }
+
+  send.disabled = true; send.textContent = "Sending…"; err.textContent = "";
+  try {
+    // text/plain keeps this a "simple" request so Google accepts it without a CORS preflight
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "text/plain;charset=utf-8" } });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || "save failed");
+    finish();
+  } catch (x) {
+    console.error(x);
+    err.textContent = "Hmm, that didn't go through. Check your connection and try again.";
+  } finally {
+    send.disabled = false; send.textContent = "Send it 🎁";
+  }
+});
+
+function finish() {
+  document.getElementById("thanks-name").textContent = val("first") || "friend";
+  show(steps.length - 1);
+  burst();
+}
+
+document.getElementById("another").addEventListener("click", () => {
+  form.reset();
+  form.elements.country.value = "United States";
+  show(1);
+});
+
+drawProgress();
+
+/* ---------- gentle snowfall ---------- */
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = document.getElementById("snow"), ctx = cv.getContext("2d");
+let W, H, flakes = [];
+function size() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function flake(top) {
+  return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: 1 + Math.random() * 2.6,
+           s: .3 + Math.random() * .9, d: Math.random() * Math.PI * 2, o: .4 + Math.random() * .5 };
+}
+size(); addEventListener("resize", size);
+flakes = Array.from({ length: Math.min(110, Math.round(W * H / 9000)) }, () => flake(false));
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    ctx.globalAlpha = f.o;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    if (!reduce) {
+      f.d += .01; f.y += f.s; f.x += Math.sin(f.d) * .4 + (f.vx || 0);
+      if (f.vx) f.vx *= .97;
+      if (f.y > H + 5) Object.assign(f, flake(true));
+    }
+  }
+  if (!reduce) requestAnimationFrame(draw);
+}
+draw();
+function burst() {
+  if (reduce) return;
+  for (let i = 0; i < 60; i++) {
+    const f = flake(false); f.x = W / 2; f.y = H / 3; f.vx = (Math.random() - .5) * 14; f.s = .5 + Math.random() * 2;
+    flakes.push(f);
+  }
+  setTimeout(() => flakes.splice(-60), 6000);
+}
+</script>
+</body>
+</html>
